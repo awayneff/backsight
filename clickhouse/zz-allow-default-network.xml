@@ -1,0 +1,11 @@
+<clickhouse>
+  <!-- Local development only: allow the passwordless default user from the host.
+       Do not use this configuration outside a throwaway dev container. -->
+  <users>
+    <default>
+      <networks replace="replace">
+        <ip>::/0</ip>
+      </networks>
+    </default>
+  </users>
+</clickhouse>

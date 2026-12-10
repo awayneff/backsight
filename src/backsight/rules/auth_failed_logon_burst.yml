@@ -1,0 +1,20 @@
+title: Failed Logon Burst per User
+id: 6f8f6f8e-1d1e-4b7a-9f0e-0b0f0c0d0e07
+status: experimental
+description: Detects more than five failed logons for the same user within five minutes.
+author: Backsight
+date: 2026/01/01
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection | count() by User > 5
+  timeframe: 5m
+falsepositives:
+  - Users repeatedly mistyping a password
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110

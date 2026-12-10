@@ -1,0 +1,21 @@
+title: IAM Access Key Created by Non-Automation Principal
+id: 6f8f6f8e-1d1e-4b7a-9f0e-0b0f0c0d0e06
+status: experimental
+description: Detects CreateAccessKey calls outside the known automation principal.
+author: Backsight
+date: 2026/01/01
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: CreateAccessKey
+  filter:
+    userIdentity.arn|contains: 'automation'
+  condition: selection and not filter
+falsepositives:
+  - Break-glass or manual provisioning by an administrator
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098.001

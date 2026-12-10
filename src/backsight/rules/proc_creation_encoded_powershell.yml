@@ -1,0 +1,23 @@
+title: Encoded PowerShell Command
+id: 6f8f6f8e-1d1e-4b7a-9f0e-0b0f0c0d0e01
+status: experimental
+description: Detects PowerShell launched with an encoded command.
+author: Backsight
+date: 2026/01/01
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-enc'
+      - '-encodedcommand'
+      - ' -e '
+  condition: selection
+falsepositives:
+  - Legitimate administrative scripts that use encoded commands
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

@@ -1,0 +1,18 @@
+title: Long DNS Label (Possible Exfiltration)
+id: 6f8f6f8e-1d1e-4b7a-9f0e-0b0f0c0d0e05
+status: experimental
+description: Detects DNS queries with an unusually long first label, characteristic of DNS tunneling.
+author: Backsight
+date: 2026/01/01
+logsource:
+  category: dns
+detection:
+  selection:
+    QueryName|re: '^[a-z0-9]{16,}\.'
+  condition: selection
+falsepositives:
+  - Some CDNs and tracking domains use long labels
+level: high
+tags:
+  - attack.exfiltration
+  - attack.t1048.001
