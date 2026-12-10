@@ -1,9 +1,4 @@
-"""The normalized event schema.
-
-Every dataset is flattened into this one wide table. Confidence is more
-important than completeness here: keeping hot fields as real columns makes
-Sigma field mapping explicit and lets ClickHouse use its columnar layout well.
-"""
+# src/backsight/schema.py
 
 COLUMNS: tuple[str, ...] = (
     "ts",

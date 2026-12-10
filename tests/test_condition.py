@@ -1,3 +1,5 @@
+# tests/test_condition.py
+
 import pytest
 
 from backsight.condition import ConditionError, Ref, parse_condition, to_sql
@@ -48,7 +50,7 @@ def test_quantified_pattern():
     node = parse_condition("2 of selection*")
     sql = to_sql(node, SELECTIONS)
     assert ">= 2" in sql
-    assert "selection1" not in sql  # names are compiled to SQL, not left bare
+    assert "selection1" not in sql
     assert "a = 1" in sql and "b = 2" in sql
 
 

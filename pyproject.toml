@@ -1,7 +1,7 @@
 [project]
 name = "backsight"
 version = "0.1.0"
-description = "Detection backtesting for ClickHouse: compile Sigma rules, replay them over labeled telemetry, and score precision, recall, and cost."
+description = "Detection backtesting for ClickHouse: compile Sigma rules, replay them over labeled telemetry, and score precision, recall, and cost"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

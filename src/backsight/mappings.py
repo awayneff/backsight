@@ -1,8 +1,10 @@
-"""Sigma field names → Backsight schema columns.
+# src/backsight/mappings.py
+
+"""Sigma field names to Backsight schema columns.
 
 Sigma is backend-agnostic: a rule says ``Image``, not ``process_path``. This
-map is the contract between the rule corpus and our normalized table. Adding a
-new telemetry source means extending this file, not rewriting rules.
+map is the contract between the rule corpus and normalized table. Adding a
+new telemetry source means extending this file, not rewriting rules
 """
 
 from __future__ import annotations
@@ -96,8 +98,6 @@ SERVICE_TO_EVENT_TYPE: dict[str, str] = {
 
 
 def resolve_field(field: str) -> str:
-    """Map a Sigma field name to a column, or explain how to fix it."""
-
     key = field.strip()
     if key in FIELD_MAP:
         return FIELD_MAP[key]
@@ -116,8 +116,6 @@ def resolve_field(field: str) -> str:
 
 
 def resolve_logsource(logsource: dict) -> str | None:
-    """Infer the event_type a rule targets, if the logsource is recognizable."""
-
     if not isinstance(logsource, dict):
         return None
 

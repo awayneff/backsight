@@ -1,4 +1,4 @@
-"""Load already-normalized JSONL telemetry into the event schema."""
+# src/backsight/loader.py
 
 from __future__ import annotations
 
@@ -58,8 +58,6 @@ def _normalize(raw: dict, index: int) -> dict[str, Any]:
 
 
 def load_jsonl(path: str | Path) -> list[dict[str, Any]]:
-    """Read newline-delimited JSON; every line must be one event mapping."""
-
     source = Path(path)
     if not source.exists():
         raise CompileError(f"source file does not exist: {source}")

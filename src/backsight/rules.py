@@ -1,4 +1,4 @@
-"""Load Sigma rule files (YAML, including multi-document files)."""
+# src/backsight/rules.py
 
 from __future__ import annotations
 
@@ -29,8 +29,6 @@ def _rule_files(path: Path) -> list[Path]:
 
 
 def load_rules(path: str | Path) -> list[LoadedRule]:
-    """Return every rule document under *path*, keeping per-rule errors."""
-
     root = Path(path)
     if not root.exists():
         raise CompileError(f"rules path does not exist: {root}")

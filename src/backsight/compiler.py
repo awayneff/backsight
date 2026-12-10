@@ -1,9 +1,10 @@
-"""Compile Sigma rules into ClickHouse SQL.
+# src/backsight/compiler.py
+"""Compile Sigma rules into ClickHouse SQL
 
 The compiler deliberately targets one wide, normalized table. Selections are
 compiled into boolean expressions, then the Sigma condition combines them.
 Aggregations are rewritten into a join against a grouped subquery so the rule
-still returns matching event IDs (which is what the backtester scores).
+still returns matching event IDs (which is what the backtester scores)
 """
 
 from __future__ import annotations

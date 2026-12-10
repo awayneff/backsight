@@ -1,3 +1,5 @@
+# tests/test_compiler.py
+
 import pytest
 
 from backsight.compiler import compile_rule

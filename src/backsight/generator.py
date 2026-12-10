@@ -1,9 +1,6 @@
-"""Deterministic synthetic telemetry with labeled attack scenarios.
+# src/backsight/generator.py
+# Deterministic synthetic telemetry with labeled attack scenarios.
 
-The point is a demo you can reproduce and reason about, not realism for its own
-sake: every malicious event carries a `scenario` and a MITRE `technique`, which
-lets the backtester score rule recall against expected coverage.
-"""
 
 from __future__ import annotations
 
@@ -308,7 +305,7 @@ def _attack_events(rng: random.Random, base: datetime) -> list[dict[str, Any]]:
             )
         )
 
-    # T1110 — brute force: 8 users x 10 failures inside a 5 minute bucket
+    # T1110 — brute force: 8 users, 10 failures inside a 5 minute bucket
     cluster_start = base + timedelta(hours=13, minutes=30)
     for index in range(8):
         victim = f"victim{index}"
@@ -334,11 +331,8 @@ def _attack_events(rng: random.Random, base: datetime) -> list[dict[str, Any]]:
 
 
 def _benign_edge_cases(rng: random.Random, base: datetime) -> list[dict[str, Any]]:
-    """Events that make the demo rules interesting without being malicious."""
-
     events: list[dict[str, Any]] = []
 
-    # Benign PowerShell activity: broad rules will match these.
     for _ in range(24):
         ts = base + timedelta(seconds=rng.randrange(int(WINDOW.total_seconds())))
         events.append(
@@ -357,7 +351,6 @@ def _benign_edge_cases(rng: random.Random, base: datetime) -> list[dict[str, Any
             )
         )
 
-    # Benign CreateAccessKey by automation: the cloud rule's filter should drop it.
     for hour in (2, 8, 14, 20):
         ts = base + timedelta(hours=hour, minutes=rng.randint(0, 59))
         events.append(
@@ -374,7 +367,6 @@ def _benign_edge_cases(rng: random.Random, base: datetime) -> list[dict[str, Any
             )
         )
 
-    # A few failed logins that must stay under the aggregation threshold.
     for index in range(8):
         ts = base + timedelta(hours=index * 3, minutes=rng.randint(0, 30))
         events.append(
@@ -400,8 +392,6 @@ def generate_events(
     benign: int = 5000,
     base_time: datetime = BASE_TIME,
 ) -> list[dict[str, Any]]:
-    """Generate deterministic telemetry with ground-truth labels."""
-
     rng = random.Random(seed)
     events: list[dict[str, Any]] = []
 

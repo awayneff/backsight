@@ -1,8 +1,10 @@
-"""A tiny parser for the Sigma condition grammar.
+# src/backsight/condition.py
+
+"""A tiny parser for the Sigma condition grammar
 
 Supported: selection references, ``and``/``or``/``not``, parentheses, and
 quantified expressions such as ``1 of them``, ``all of selection*`` and
-``2 of filter*``. Aggregations are split off before parsing (see compiler.py).
+``2 of filter*``. Aggregations are split off before parsing (see compiler.py)
 """
 
 from __future__ import annotations
@@ -15,7 +17,7 @@ from .errors import CompileError
 
 
 class ConditionError(CompileError):
-    """The condition expression is malformed or references unknown selections."""
+    """The condition expression is malformed or references unknown selections"""
 
 
 @dataclass(frozen=True)
@@ -40,7 +42,7 @@ class Not:
 
 @dataclass(frozen=True)
 class Of:
-    """``N of pattern``; ``count=None`` means all."""
+    """``N of pattern``; ``count=None`` means all"""
 
     count: int | None
     pattern: str

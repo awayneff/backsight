@@ -1,4 +1,4 @@
-"""Detection quality metrics."""
+# src/backsight/scoring.py
 
 from __future__ import annotations
 
@@ -17,12 +17,12 @@ class Metrics:
 
 
 def compute_metrics(tp: int, fp: int, positives: int) -> Metrics:
-    """Compute precision/recall for event-level alerts.
+    """Compute precision/recall for event-level alerts
 
     ``positives`` is the number of labeled events the rule was expected to
     cover. If a rule matches more labeled events than the expected set (for
     example because a technique tag spans multiple scenarios), we clamp the
-    denominator so recall never exceeds 1.
+    denominator so recall never exceeds 1
     """
 
     tp = max(int(tp), 0)

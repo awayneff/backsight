@@ -1,4 +1,4 @@
-"""Command-line interface."""
+# src/backsight/cli.py
 
 from __future__ import annotations
 
@@ -205,7 +205,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
     report.render_results(
         results,
         console,
-        title="Backsight demo — Sigma rules vs. synthetic telemetry",
+        title="Backsight demo – Sigma rules vs. synthetic telemetry",
     )
 
     if args.json_path:

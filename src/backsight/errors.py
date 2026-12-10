@@ -1,17 +1,16 @@
-"""Error types shared across Backsight."""
-
+# src/backsight/errors.py
 
 class BacksightError(Exception):
-    """Base class for user-facing errors."""
+    """Base class for user-facing errors"""
 
 
 class CompileError(BacksightError):
-    """A Sigma rule could not be translated to SQL."""
+    """A Sigma rule could not be translated to SQL"""
 
 
 class UnsupportedFeature(CompileError):
-    """The rule uses a Sigma feature this compiler does not implement yet."""
+    """The rule uses a Sigma feature this compiler does not implement yet"""
 
 
 class ConnectionFailed(BacksightError):
-    """Could not reach ClickHouse."""
+    """Could not reach ClickHouse"""

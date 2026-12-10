@@ -1,4 +1,4 @@
-"""ClickHouse access: connection, schema, inserts, queries."""
+# src/backsight/db.py
 
 from __future__ import annotations
 
@@ -79,8 +79,6 @@ def connect(config: CHConfig, database: str | None = None) -> Client:
 
 
 def init_database(config: CHConfig) -> Client:
-    """Create the database if needed, then return a client connected to it."""
-
     if config.database != "default":
         try:
             admin = connect(config, database="default")
@@ -124,11 +122,11 @@ def label_summary(client: Client, table: str = TABLE) -> list[tuple[int, int]]:
 def scenario_summary(client: Client, table: str = TABLE) -> list[tuple[str, str, int]]:
     rows = client.query(
         f"""
-        SELECT scenario, technique, count()
-        FROM {_ident(table)}
-        WHERE label = 1
-        GROUP BY scenario, technique
-        ORDER BY count() DESC
+            SELECT scenario, technique, count()
+            FROM {_ident(table)}
+            WHERE label = 1
+            GROUP BY scenario, technique
+            ORDER BY count() DESC
         """
     ).result_rows
     return [(str(scenario), str(technique), int(count)) for scenario, technique, count in rows]

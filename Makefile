@@ -28,8 +28,5 @@ lint:
 fmt:
 	uv run ruff format .
 
-pdf:
-	uv run --with playwright --with pypdf python docs/render_pdf.py
-
 clean:
 	rm -rf .pytest_cache .ruff_cache results

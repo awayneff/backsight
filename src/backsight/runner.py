@@ -1,4 +1,4 @@
-"""Run compiled rules against ClickHouse and score them."""
+# src/backsight/runner.py
 
 from __future__ import annotations
 

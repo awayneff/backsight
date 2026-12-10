@@ -1,4 +1,4 @@
-"""Terminal and JSON reporting."""
+# src/backsight/report.py
 
 from __future__ import annotations
 
