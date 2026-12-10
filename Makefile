@@ -1,4 +1,4 @@
-.PHONY: sync ch-up ch-down demo load test integration lint fmt clean
+.PHONY: sync ch-up ch-down demo load test integration lint fmt pdf clean
 
 sync:
 	uv sync
@@ -14,7 +14,7 @@ demo:
 
 load:
 	uv run backsight init
-	uv run backsight load --synthetic
+	uv run backsight load --truncate
 
 test:
 	uv run pytest
@@ -27,6 +27,9 @@ lint:
 
 fmt:
 	uv run ruff format .
+
+pdf:
+	uv run --with playwright --with pypdf python docs/render_pdf.py
 
 clean:
 	rm -rf .pytest_cache .ruff_cache results

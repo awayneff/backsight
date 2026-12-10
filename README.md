@@ -105,7 +105,7 @@ a silently wrong query.
 
 ```bash
 backsight init                 # create database + events table
-backsight load --synthetic     # deterministic labeled telemetry
+backsight load --truncate     # deterministic labeled telemetry
 backsight load --source x.ndjson --truncate
 backsight compile --rules ./sigma/rules   # print (or --out) ClickHouse SQL
 backsight run --rules ./sigma/rules --json results/run.json
@@ -157,7 +157,13 @@ make test     # uv run pytest
 make lint     # uv run ruff check .
 make fmt      # uv run ruff format .
 make ch-down  # stop ClickHouse
+make pdf      # rebuild docs/backsight-guide.pdf
 ```
+
+A longer technical guide covering the code architecture and runtime behaviour is in
+[`docs/backsight-guide.pdf`](docs/backsight-guide.pdf). Its source is
+[`docs/guide.html`](docs/guide.html); `docs/render_pdf.py` renders it with the system
+Chrome via Playwright and adds PDF bookmarks.
 
 The ClickHouse-backed end-to-end test is opt-in:
 
